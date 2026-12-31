@@ -28,7 +28,7 @@ metadata:
   name: bililive-tools
   namespace: bililive-tools
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app: bililive-tools
@@ -40,10 +40,10 @@ spec:
       volumes:
       - name: data-volume
         persistentVolumeClaim:
-          claimName: data-pvc
+          claimName: data-pvc-local
       - name: video-volume
         persistentVolumeClaim:
-          claimName: video-pvc
+          claimName: video-pvc-local
       - name: fonts-volume
         persistentVolumeClaim:
           claimName: fonts-pvc
@@ -52,8 +52,8 @@ spec:
           name: bililive-tools-caddy
       containers:
       - name: bililive-tools
-        image: renmu1234/bililive-tools:latest
-        imagePullPolicy: Always
+        image: docker.io/renmu1234/bililive-tools:latest
+        imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 3000
         env:
@@ -104,6 +104,7 @@ metadata:
 spec:
   accessModes:
   - ReadWriteOnce
+  storageClassName: openlist-189
   resources:
     requests:
       storage: 10Gi
@@ -116,6 +117,7 @@ metadata:
 spec:
   accessModes:
   - ReadWriteOnce
+  storageClassName: openlist-189
   resources:
     requests:
       storage: 10Gi
@@ -128,6 +130,7 @@ metadata:
 spec:
   accessModes:
   - ReadWriteOnce
+  storageClassName: nfs-csi
   resources:
     requests:
       storage: 100Mi
